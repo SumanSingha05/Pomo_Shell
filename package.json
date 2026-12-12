@@ -2,18 +2,20 @@
   "name": "pomo_shell",
   "version": "1.0.0",
   "description": "A CLI pomodoro tool",
-  "main": "bin/cli.ts",
+  "main": "./dist/bin/cli.js",
   "bin": {
-    "pomoshell": "./bin/cli.ts"
+    "pomoshell": "./dist/bin/cli.js"
   },
   "scripts": {
+    "build": "tsc",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "Suman Singha",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
+    "@opentui/core": "^0.9.7",
     "@types/node": "^26.6.12",
     "commander": "^15.1.0",
     "prettier": "^3.10.2",

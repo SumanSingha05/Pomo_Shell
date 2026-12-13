@@ -1,28 +1,40 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
-import { Command } from "commander";
+import { Command, InvalidArgumentError } from "commander";
+import { startPomoShell } from "../src/lib/opentui_renderer.js";
 
-import { initRenderer, Body } from "../src/lib/opentui_renderer.js";
+function parsePositiveMinutes(value: string): number {
+  if (!/^\d+(\.\d+)?$/.test(value.trim())) {
+    throw new InvalidArgumentError("Duration must be a positive number of minutes.");
+  }
+
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed) || parsed <= 0) {
+    throw new InvalidArgumentError("Duration must be greater than zero.");
+  }
+
+  return parsed;
+}
 
 const program = new Command();
-program.name('pomoshell').description('A CLI pomodoro tool').version('1.0.0');
-
-// New Session Start command
 
 program
-    .description('Start a new working session')
-    .option(
-        '-w | --work <work_duration>',
-        'Duration of current working session',
-        '25',
-    )
-    .option(
-        '-b | --break <break_duration>', 'Duration of a break session', '5')
-    .action(async function () {
-        const options = this.opts();
-
-        console.log(options);
+  .name("pomoshell")
+  .description("Minimal, keyboard-driven terminal Pomodoro timer")
+  .version("1.0.0")
+  .option("-w, --work <minutes>", "Work session duration in minutes", parsePositiveMinutes, 25)
+  .option("-b, --break <minutes>", "Break session duration in minutes", parsePositiveMinutes, 5)
+  .action(async (options: { work: number; break: number }) => {
+    try {
+      await startPomoShell({
+        workMinutes: options.work,
+        breakMinutes: options.break,
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`Error: ${message}`);
+      process.exit(1);
     }
-    )
+  });
 
 program.parse();

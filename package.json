@@ -8,11 +8,21 @@
   },
   "scripts": {
     "build": "tsc",
+    "start": "bun bin/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": [
+    "pomodoro",
+    "timer",
+    "tui",
+    "cli",
+    "terminal",
+    "opentui"
+  ],
   "author": "Suman Singha",
-  "license": "ISC",
+  "license": "Apache-2.0",
   "type": "module",
   "dependencies": {
     "@opentui/core": "^0.9.7",
